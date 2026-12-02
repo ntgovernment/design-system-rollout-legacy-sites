@@ -1,9 +1,23 @@
+/* ntgovernment/web-design-system-tokens/dist/tokens/0.0.2/newntg.tokens.css */
 @custom-media --mq-xs (min-width: 0px);
 @custom-media --mq-sm (min-width: 576px);
 @custom-media --mq-md (min-width: 768px);
 @custom-media --mq-lg (min-width: 992px);
 @custom-media --mq-xl (min-width: 1200px);
 :root[theme="newntg"] {
+  --border-width-lg: 2;
+  --border-width-md: 1;
+  --border-width-sm: 0.5;
+  --border-width-xl: 4;
+  --border-width-xxl: 8;
+  /* min-width */
+  --breakpoint-lg: 992px;
+  /* min-width */
+  --breakpoint-md: 768px;
+  /* min-width */
+  --breakpoint-sm: 576px;
+  /* min-width */
+  --breakpoint-xl: 1200px;
   /* min-width (here for completeness) */
   --breakpoint-xs: 0px;
   --clr-action-disabled: rgb(86.667% 87.059% 87.843%);
@@ -51,4 +65,34 @@
   --clr-text-emphasis: rgb(83.922% 25.49% 3.9216%);
   --clr-text-inverse: rgb(100% 100% 100%);
   --clr-text-muted: rgb(73.333% 73.725% 75.294%);
+  --desc: Optional short description;
+  --design-grid-max-width-lg: 1024px;
+  --design-grid-max-width-md: var(--breakpoint-lg);
+  --design-grid-max-width-sm: var(--breakpoint-md);
+  --design-grid-max-width-xl: 1472px;
+  --design-grid-max-width-xs: var(--breakpoint-sm);
+  --font-family-default: Lato;
+  --font-family-fallback: Arial;
+  --radius-button: var(--radius-none);
+  --radius-full: 100;
+  --radius-lg: 12;
+  --radius-md: 8;
+  --radius-none: 0;
+  --radius-sm: 4;
+  --radius-xl: 16;
+  --space-2xl: 32;
+  --space-4xl: 64;
+  --space-5xl: 80;
+  --space-lg: 20;
+  --space-md: 16;
+  --space-sm: 12;
+  --space-xl: 24;
+  --space-xs: 8;
+  --space-xxs: 4;
+  --string: List example text;
+  --text: Link sample text;
+  --timing-fast: 150ms;
+  --timing-normal: 250ms;
+  --title: String value;
+  --title-text: Image title;
 }
