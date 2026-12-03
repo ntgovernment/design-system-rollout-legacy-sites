@@ -20,7 +20,7 @@ footer h3 {
   padding-bottom: 5px;
 }
 footer a {
-  color: var(--clr-text-alt);
+  color: var(--clr-text-default);
 }
 footer .footer-links a {
   border: none;
@@ -45,7 +45,8 @@ footer .footer-links a {
   position: relative;
   padding-left: 40px;
 }
-.footer-social .fab, .footer-social .fal {
+.footer-social .fab,
+.footer-social .fal {
   position: absolute;
   left: 0;
   top: -5px;
@@ -76,19 +77,19 @@ footer .footer-links a {
 }
 
 .ntg-bp-logo {
-    width: 360px;
+  width: 360px;
 }
-@media (max-width:411px) {
+@media (max-width: 411px) {
   .ntg-bp-logo {
     width: 280px;
-   }
+  }
 }
 
 .footer-logo a:first-child img {
-    height: 61px;
-    padding-right: 30px;
+  height: 61px;
+  padding-right: 30px;
 }
 
 .footer-logo a:last-child img {
-    height: 58px;
+  height: 58px;
 }
