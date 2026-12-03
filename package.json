@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/build-all.js",
+    "build:latest": "vite build",
     "build:local": "vite build --mode offline",
     "preview": "vite preview"
   },

@@ -20,7 +20,8 @@ so the build needs GitHub access. Either:
 
 | Command | What it does |
 | --- | --- |
-| `npm run build` | Downloads the latest tokens version from the tokens repo into `src/css/newntg.tokens.css` (**overwrites local edits**), then compiles. |
+| `npm run build` | Builds **every** tokens version in the tokens repo (`dist/dev/ntg/0.0.1/`, `0.0.2/`, …), oldest first. Each version's tokens are downloaded into `src/css/newntg.tokens.css` (**overwrites local edits**; ends on the latest). If a version has no file for the theme (e.g. 0.0.1 has no `newntg`), its published `tokens.css` is kept and only `index.css` is rebuilt. Limit with `TOKENS_VERSIONS=0.0.1,0.0.2`. |
+| `npm run build:latest` | Builds only the latest version (or `TOKENS_VERSION`). |
 | `npm run build:local` | Compiles your existing `src/css/newntg.tokens.css` as-is, without downloading. Use this after editing the tokens file by hand. |
 | `npm run dev` | Local dev server at http://localhost:5180 (uses the original `src/css/tokens.css`). |
 | `npm run preview` | Serves the compiled `dist/` folder. |

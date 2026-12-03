@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import { execSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 
 // Design tokens are pulled from the (private) tokens repo at build time.
@@ -45,14 +46,19 @@ const compareSemver = (a, b) => {
   return 0;
 };
 
-async function latestTokensVersion() {
+// All published token versions, oldest first (used by scripts/build-all.js).
+export async function tokensVersions() {
   const entries = await github(TOKENS_PATH);
   const versions = entries
     .filter((e) => e.type === 'dir' && /^\d+\.\d+\.\d+$/.test(e.name))
     .map((e) => e.name)
     .sort(compareSemver);
   if (!versions.length) throw new Error(`No versions found in ${TOKENS_REPO}/${TOKENS_PATH}`);
-  return versions.at(-1);
+  return versions;
+}
+
+async function latestTokensVersion() {
+  return (await tokensVersions()).at(-1);
 }
 
 // Downloads the remote token file into its own file in src/css/
@@ -102,7 +108,17 @@ export default defineConfig(async ({ command, mode }) => {
     tokensCss = await readFile(new URL(`./${target}`, import.meta.url), 'utf8');
     console.log(`tokens ${version} (${TOKENS_THEME}) <- local ${target}`);
   } else if (version) {
-    tokensCss = await syncTokens(version);
+    const published = new URL(`./dist/${CHANNEL}/${PACKAGE}/${version}/tokens.css`, import.meta.url);
+    try {
+      tokensCss = await syncTokens(version);
+    } catch (err) {
+      // Older versions (e.g. 0.0.1) have no file for this theme in the tokens
+      // repo: keep the tokens.css already published for that version and only
+      // recompile index.css.
+      if (!/GitHub 404/.test(err.message) || !existsSync(published)) throw err;
+      tokensCss = await readFile(published, 'utf8');
+      console.log(`tokens ${version}: no ${TOKENS_THEME} theme in tokens repo, keeping published tokens.css`);
+    }
   }
   const assetDir = `${CHANNEL}/${PACKAGE}/${version}`;
 
