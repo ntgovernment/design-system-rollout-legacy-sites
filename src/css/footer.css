@@ -73,7 +73,7 @@ footer .footer-links a {
 .footer-copyright p {
   margin-bottom: 0;
   font-size: 14px;
-  color: var(--clr-text-alt);
+  color: var(--clr-text-default);
 }
 
 .ntg-bp-logo {
